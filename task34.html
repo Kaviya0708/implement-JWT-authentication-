@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JWT Authentication Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        #result {
+            margin-top: 15px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JWT Authentication Demo</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div id="result"></div>
+
+    <script>
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === "admin" && password === "1234") {
+                const fakeJWT =
+                    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9." +
+                    "eyJ1c2VybmFtZSI6ImFkbWluIn0." +
+                    "signature";
+
+                localStorage.setItem("token", fakeJWT);
+
+                document.getElementById("result").innerHTML =
+                    "<strong>Login Successful!</strong><br><br>" +
+                    "JWT Token:<br>" + fakeJWT;
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Invalid Username or Password";
+            }
+        }
+    </script>
+
+</body>
+</html>
